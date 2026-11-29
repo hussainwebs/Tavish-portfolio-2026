@@ -57,6 +57,7 @@ const PROJECT_DATA = {
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
+  initAccentCustomizer();
   initCustomCursor();
   initMagneticButtons();
   initHeroTilt();
@@ -408,6 +409,64 @@ function initProfileModal() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('is-open')) {
       close();
+    }
+  });
+}
+
+function initAccentCustomizer() {
+  const root = document.documentElement;
+  const customizer = document.getElementById('theme-customizer');
+  const gearBtn = document.getElementById('gear-toggle');
+  const panel = document.getElementById('accent-panel');
+  const nameEl = document.getElementById('accent-name');
+  const swatches = document.querySelectorAll('.accent-swatch');
+
+  if (!gearBtn || !panel || !swatches.length) return;
+
+  const applyAccent = (accent) => {
+    root.setAttribute('data-accent', accent);
+    swatches.forEach((btn) => {
+      const isActive = btn.dataset.accent === accent;
+      btn.classList.toggle('active', isActive);
+      if (isActive && nameEl) {
+        nameEl.textContent = btn.dataset.label || accent;
+      }
+    });
+  };
+
+  const savedAccent = localStorage.getItem('portfolio-accent') || 'blue';
+  applyAccent(savedAccent);
+
+  const togglePanel = (open) => {
+    const next = typeof open === 'boolean' ? open : !panel.classList.contains('is-open');
+    panel.classList.toggle('is-open', next);
+    panel.setAttribute('aria-hidden', String(!next));
+    gearBtn.setAttribute('aria-expanded', String(next));
+  };
+
+  gearBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    togglePanel();
+  });
+
+  swatches.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const accent = btn.dataset.accent;
+      if (!accent) return;
+      applyAccent(accent);
+      localStorage.setItem('portfolio-accent', accent);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (panel.classList.contains('is-open') && customizer && !customizer.contains(e.target)) {
+      togglePanel(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('is-open')) {
+      togglePanel(false);
     }
   });
 }

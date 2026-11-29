@@ -2204,3 +2204,165 @@ body,
   color: var(--text-secondary);
   margin-top: 0.25rem;
 }
+
+/* ==========================================================================
+   5-COLOR ACCENT THEME CUSTOMIZER (GEAR ICON)
+   ========================================================================== */
+[data-accent="emerald"] {
+  --accent-blue: #10b981;
+  --accent-violet: #059669;
+  --accent-cyan: #34d399;
+  --border-accent: rgba(16, 185, 129, 0.45);
+  --gradient-brand: linear-gradient(135deg, #10b981 0%, #059669 55%, #34d399 100%);
+  --shadow-glow: 0 18px 44px rgba(16, 185, 129, 0.16);
+}
+
+[data-accent="violet"] {
+  --accent-blue: #8b5cf6;
+  --accent-violet: #c026d3;
+  --accent-cyan: #a78bfa;
+  --border-accent: rgba(139, 92, 246, 0.45);
+  --gradient-brand: linear-gradient(135deg, #8b5cf6 0%, #c026d3 55%, #a78bfa 100%);
+  --shadow-glow: 0 18px 44px rgba(139, 92, 246, 0.16);
+}
+
+[data-accent="amber"] {
+  --accent-blue: #f59e0b;
+  --accent-violet: #ea580c;
+  --accent-cyan: #fbbf24;
+  --border-accent: rgba(245, 158, 11, 0.45);
+  --gradient-brand: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #fbbf24 100%);
+  --shadow-glow: 0 18px 44px rgba(245, 158, 11, 0.16);
+}
+
+[data-accent="rose"] {
+  --accent-blue: #f43f5e;
+  --accent-violet: #e11d48;
+  --accent-cyan: #fb7185;
+  --border-accent: rgba(244, 63, 94, 0.45);
+  --gradient-brand: linear-gradient(135deg, #f43f5e 0%, #e11d48 55%, #fb7185 100%);
+  --shadow-glow: 0 18px 44px rgba(244, 63, 94, 0.16);
+}
+
+/* Light mode contrast refinements for custom accents */
+[data-theme="light"][data-accent="emerald"] {
+  --accent-blue: #059669;
+  --accent-violet: #047857;
+  --accent-cyan: #0d9488;
+}
+
+[data-theme="light"][data-accent="amber"] {
+  --accent-blue: #d97706;
+  --accent-violet: #c2410c;
+  --accent-cyan: #b45309;
+}
+
+[data-theme="light"][data-accent="rose"] {
+  --accent-blue: #e11d48;
+  --accent-violet: #be123c;
+  --accent-cyan: #db2777;
+}
+
+.theme-customizer {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.gear-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-hover);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  place-items: center;
+  color: var(--text-primary);
+  transition: transform 0.35s var(--ease-out), border-color var(--transition-fast);
+}
+
+.gear-btn svg {
+  transition: transform 0.55s var(--ease-out);
+}
+
+.gear-btn:hover {
+  border-color: var(--accent-blue);
+}
+
+.gear-btn:hover svg,
+.gear-btn[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+.accent-panel {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card-hover);
+  border: 1px solid var(--border-hover);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.96);
+  transform-origin: bottom left;
+  transition: opacity 0.25s ease, visibility 0.25s, transform 0.25s var(--ease-out);
+}
+
+.accent-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.accent-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.accent-panel__name {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.accent-swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.accent-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 2px solid transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.accent-swatch:hover {
+  transform: scale(1.14);
+}
+
+.accent-swatch.active {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.25);
+  transform: scale(1.1);
+}
+
+[data-theme="light"] .accent-swatch.active {
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.16);
+}
