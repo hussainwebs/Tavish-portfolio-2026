@@ -1,0 +1,119 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================================== */
+
+/* Tablets & Small Laptops */
+@media (max-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  .hero__visual {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .responsibility-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .approach__track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .approach__connector {
+    display: none;
+  }
+}
+
+/* Mobile & Small Tablets */
+@media (max-width: 768px) {
+  .navbar__links,
+  .navbar__actions .btn {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hero {
+    padding-top: 6.5rem;
+  }
+
+  .glass-node--apex {
+    left: 0;
+    top: 4%;
+    width: 215px;
+  }
+
+  .glass-node--lwc {
+    right: 0;
+    bottom: 6%;
+    width: 190px;
+  }
+
+  .orbit-pill--3 {
+    right: 2%;
+  }
+
+  .about__highlights,
+  .projects__grid,
+  .skills-grid,
+  .approach__track {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    padding-left: 1.75rem;
+  }
+
+  .timeline-card__marker {
+    left: -1.75rem;
+  }
+
+  .edu-card {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer__right {
+    align-items: flex-start;
+  }
+
+  .scroll-indicator {
+    display: none;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+  .hero__ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero__ctas .btn {
+    width: 100%;
+  }
+
+  .glass-node--flow,
+  .orbit-pill--3 {
+    display: none;
+  }
+
+  .skills-filter {
+    border-radius: var(--radius-md);
+  }
+}
+

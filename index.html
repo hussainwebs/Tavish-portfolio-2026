@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tavish Hussain — Salesforce Developer | Enterprise CRM &amp; LWC</title>
+  <meta name="description" content="Portfolio of Tavish Hussain, a Salesforce Developer from Ajmer, Rajasthan, India specializing in Apex, Lightning Web Components (LWC), enterprise CRM solutions, and business process automation." />
+  <meta name="keywords" content="Tavish Hussain, Salesforce Developer, Apex, Lightning Web Components, LWC, Service Cloud, Experience Cloud, CRM Developer, Ajmer, India" />
+  <meta name="author" content="Tavish Hussain" />
+  <meta name="theme-color" content="#06070a" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tavish Hussain — Salesforce Developer" />
+  <meta property="og:description" content="Engineering intelligent CRM experiences. Salesforce Developer building scalable enterprise solutions with Apex, LWC, and Flows." />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Subtle Noise Grain Overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Ambient Atmospheric Glows -->
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--mid" aria-hidden="true"></div>
+
+  <!-- Custom Desktop Cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <!-- Animated Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__brand">
+        <span class="preloader__monogram">TH</span>
+        <span class="preloader__divider"></span>
+        <span class="preloader__role">SALESFORCE.DEV</span>
+      </div>
+      <div class="preloader__bar">
+        <div class="preloader__progress" id="preloader-progress"></div>
+      </div>
+      <div class="preloader__meta">
+        <span>INITIALIZING WORKSPACE</span>
+        <span id="preloader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#home" class="navbar__logo" aria-label="Tavish Hussain Home">
+        <span class="logo-mark">TH</span>
+        <span class="logo-text">Tavish<span class="text-accent">.</span></span>
+      </a>
+
+      <nav class="navbar__links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="#contact" class="btn btn--sm btn--glass magnetic" data-magnetic>
+          <span>Let's Connect</span>
+          <i data-lucide="arrow-up-right" class="icon-sm"></i>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu__backdrop" id="mobile-menu-backdrop"></div>
+    <nav class="mobile-menu__panel" aria-label="Mobile Navigation">
+      <div class="mobile-menu__header">
+        <span class="mono-tag">NAVIGATION</span>
+        <button class="mobile-menu__close" id="mobile-menu-close" aria-label="Close Menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <ul class="mobile-menu__list">
+        <li><a href="#home" class="mobile-link"><span>01</span>Home</a></li>
+        <li><a href="#about" class="mobile-link"><span>02</span>About</a></li>
+        <li><a href="#experience" class="mobile-link"><span>03</span>Experience</a></li>
+        <li><a href="#projects" class="mobile-link"><span>04</span>Projects</a></li>
+        <li><a href="#skills" class="mobile-link"><span>05</span>Skills</a></li>
+        <li><a href="#contact" class="mobile-link"><span>06</span>Contact</a></li>
+      </ul>
+      <div class="mobile-menu__footer">
+        <p class="mono-tag">AJMER, RAJASTHAN, INDIA</p>
+        <a href="#contact" class="btn btn--primary mobile-cta">Let's Connect</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero section" id="home">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__status hero-animate">
+            <span class="status-pulse"></span>
+            <span class="status-text">Salesforce Developer &bull; Available for Enterprise Collaborations</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="hero__greeting hero-animate">Tavish Hussain</span>
+            <span class="hero__headline">
+              <span class="line-wrap"><span class="line-inner">Building intelligent</span></span>
+              <span class="line-wrap"><span class="line-inner">experiences on <span class="gradient-text">Salesforce.</span></span></span>
+            </span>
+          </h1>
+
+          <p class="hero__subtitle hero-animate">
+            I'm Tavish Hussain, a Salesforce Developer passionate about transforming complex business requirements into scalable, efficient, and user-friendly enterprise solutions.
+          </p>
+
+          <div class="hero__ctas hero-animate">
+            <a href="#projects" class="btn btn--primary magnetic" data-magnetic>
+              <span>Explore My Work</span>
+              <i data-lucide="arrow-down-right" class="icon-sm"></i>
+            </a>
+            <a href="#contact" class="btn btn--secondary magnetic" data-magnetic>
+              <span>Let's Connect</span>
+              <i data-lucide="send" class="icon-sm"></i>
+            </a>
+          </div>
+
+          <div class="hero__meta hero-animate">
+            <div class="meta-pill">
+              <i data-lucide="map-pin" class="icon-xs"></i>
+              <span>Ajmer, Rajasthan, India</span>
+            </div>
+            <div class="meta-pill">
+              <i data-lucide="layers" class="icon-xs"></i>
+              <span>Apex &bull; LWC &bull; Service &amp; Experience Cloud</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Abstract Interactive Salesforce Cloud Visual -->
+        <div class="hero__visual hero-animate" id="hero-visual" aria-hidden="true">
+          <div class="cloud-stage" id="cloud-stage">
+            <!-- Orbital SVG Rings & Connection Lines -->
+            <svg class="cloud-svg" viewBox="0 0 500 500" fill="none">
+              <defs>
+                <linearGradient id="orbitGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.6" />
+                  <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.3" />
+                  <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.6" />
+                </linearGradient>
+                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.32" />
+                  <stop offset="60%" stop-color="#7c3aed" stop-opacity="0.12" />
+                  <stop offset="100%" stop-color="#06070a" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <circle cx="250" cy="250" r="190" fill="url(#coreGlow)" />
+              <circle cx="250" cy="250" r="210" stroke="url(#orbitGrad1)" stroke-width="1" stroke-dasharray="6 8" class="orbit-spin-slow" />
+              <circle cx="250" cy="250" r="155" stroke="rgba(255,255,255,0.08)" stroke-width="1" class="orbit-spin-reverse" />
+              <circle cx="250" cy="250" r="98" stroke="rgba(59,130,246,0.22)" stroke-width="1" stroke-dasharray="3 5" />
+
+              <!-- Connection Nodes -->
+              <line x1="250" y1="250" x2="110" y2="120" stroke="rgba(59,130,246,0.25)" stroke-width="1" />
+              <line x1="250" y1="250" x2="395" y2="140" stroke="rgba(124,58,237,0.28)" stroke-width="1" />
+              <line x1="250" y1="250" x2="380" y2="375" stroke="rgba(34,211,238,0.25)" stroke-width="1" />
+              <line x1="250" y1="250" x2="125" y2="365" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+
+              <!-- Abstract Cloud Geometry -->
+              <path class="cloud-silhouette" d="M185 275C163 275 146 258 146 237C146 218 160 202 178 199C185 174 208 156 236 156C262 156 284 172 292 195C296 194 300 193 305 193C330 193 350 213 350 238C350 262 331 275 307 275H185Z" stroke="url(#orbitGrad1)" stroke-width="1.5" fill="rgba(16, 19, 28, 0.55)" />
+            </svg>
+
+            <!-- Floating Glass Panel 1: Apex Logic -->
+            <div class="glass-node glass-node--apex float-slow">
+              <div class="glass-node__header">
+                <span class="dot dot--blue"></span>
+                <span class="mono-label">AMCValidationService.cls</span>
+              </div>
+              <pre class="glass-node__code"><code><span class="kw">@AuraEnabled</span>(cacheable=<span class="val">true</span>)
+<span class="kw">public static</span> List&lt;AMC__c&gt; validate(
+  Id dealerId, String serialNo
+) {
+  <span class="kw">return</span> [SELECT Id, Status__c
+          FROM AMC__c WHERE Active__c = <span class="val">true</span>];
+}</code></pre>
+            </div>
+
+            <!-- Floating Glass Panel 2: LWC Telemetry -->
+            <div class="glass-node glass-node--lwc float-medium">
+              <div class="glass-node__header">
+                <span class="dot dot--violet"></span>
+                <span class="mono-label">LWC &bull; Reactive UI</span>
+              </div>
+              <div class="lwc-bars">
+                <div class="lwc-bar"><span style="width: 82%"></span></div>
+                <div class="lwc-bar"><span style="width: 64%"></span></div>
+                <div class="lwc-bar"><span style="width: 91%"></span></div>
+              </div>
+              <div class="glass-node__footer">
+                <span>Lightning Data Service</span>
+                <span class="badge-cyan">SYNCED</span>
+              </div>
+            </div>
+
+            <!-- Floating Glass Panel 3: Automation Engine -->
+            <div class="glass-node glass-node--flow float-reverse">
+              <div class="flow-chip">
+                <i data-lucide="workflow" class="icon-xs text-cyan"></i>
+                <span>Scheduled Apex &amp; Flows</span>
+              </div>
+            </div>
+
+            <!-- Orbiting Badges -->
+            <div class="orbit-pill orbit-pill--1">SOQL</div>
+            <div class="orbit-pill orbit-pill--2">Service Cloud</div>
+            <div class="orbit-pill orbit-pill--3">Triggers</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="scroll-indicator__text">SCROLL</span>
+        <span class="scroll-indicator__line"></span>
+      </a>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-index">01 // ABOUT ME</span>
+          <h2 class="section-title">Engineering intelligent <span class="gradient-text">CRM experiences.</span></h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__narrative reveal-up">
+            <p class="lead-text">
+              I'm a Salesforce Developer working on enterprise CRM solutions, primarily focused on developing and enhancing business applications.
+            </p>
+            <p>
+              My experience includes building Lightning Web Components, Apex logic, automation, integrations, and Salesforce functionality for real-world business workflows.
+            </p>
+            <p>
+              I've contributed to enterprise projects involving automotive dealership operations, service processes, performance management, and dealer-facing applications.
+            </p>
+            <p>
+              I enjoy solving complex technical problems and creating applications that make business processes simpler and more efficient.
+            </p>
+
+            <blockquote class="philosophy-quote">
+              <div class="philosophy-quote__mark">"</div>
+              <p>Good software isn't just about writing code. It's about understanding the problem, designing the right solution, and delivering something people can rely on.</p>
+              <footer>— Developer Philosophy</footer>
+            </blockquote>
+          </div>
+
+          <div class="about__highlights">
+            <article class="highlight-card reveal-stagger">
+              <div class="highlight-card__icon">
+                <i data-lucide="cloud"></i>
+              </div>
+              <h3>Salesforce Development</h3>
+              <p>Clean, governor-limit-aware Apex, Triggers, Batch &amp; Scheduled processing, and modular LWC architecture.</p>
+            </article>
+
+            <article class="highlight-card reveal-stagger">
+              <div class="highlight-card__icon">
+                <i data-lucide="building-2"></i>
+              </div>
+              <h3>Enterprise CRM Solutions</h3>
+              <p>Supporting automotive dealership networks, Service Cloud workflows, and role-based Experience Cloud portals.</p>
+            </article>
+
+            <article class="highlight-card reveal-stagger">
+              <div class="highlight-card__icon">
+                <i data-lucide="git-branch"></i>
+              </div>
+              <h3>Business Process Automation</h3>
+              <p>Translating multi-tier approval rules, validations, and operational logic into reliable Salesforce Flows and Apex.</p>
+            </article>
+
+            <article class="highlight-card reveal-stagger">
+              <div class="highlight-card__icon">
+                <i data-lucide="layout-template"></i>
+              </div>
+              <h3>Modern UI Development</h3>
+              <p>Crafting responsive, intuitive interfaces with Lightning Web Components, HTML5, CSS3, and modern JavaScript.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE SECTION ==================== -->
+    <section class="experience section" id="experience">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-index">02 // EXPERIENCE</span>
+          <h2 class="section-title">Enterprise <span class="gradient-text">delivery &amp; craft.</span></h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline__rail" aria-hidden="true">
+            <div class="timeline__progress" id="timeline-progress"></div>
+          </div>
+
+          <article class="timeline-card reveal-up">
+            <div class="timeline-card__marker" aria-hidden="true">
+              <span class="marker-core"></span>
+            </div>
+
+            <div class="timeline-card__header">
+              <div>
+                <div class="timeline-card__badges">
+                  <span class="badge badge--active">Current Role</span>
+                  <span class="badge badge--mono">March 2026 – Present</span>
+                </div>
+                <h3 class="timeline-card__role">Salesforce Developer</h3>
+                <p class="timeline-card__company">CRM Landing Software Pvt. Ltd.</p>
+              </div>
+              <div class="timeline-card__location">
+                <i data-lucide="map-pin" class="icon-xs"></i>
+                <span>Ajmer, Rajasthan, India</span>
+              </div>
+            </div>
+
+            <p class="timeline-card__summary">
+              Working on real-world enterprise Salesforce implementations across Service Cloud and Experience Cloud, collaborating closely with business analysts and QA teams to deliver maintainable, production-grade CRM functionality.
+            </p>
+
+            <div class="responsibility-grid">
+              <div class="resp-group">
+                <h4><i data-lucide="code-2" class="icon-xs"></i> Core Engineering</h4>
+                <ul>
+                  <li>Salesforce Apex development &amp; Triggers</li>
+                  <li>Lightning Web Components (LWC) &amp; Aura Components</li>
+                  <li>SOQL and SOSL query optimization</li>
+                </ul>
+              </div>
+              <div class="resp-group">
+                <h4><i data-lucide="database" class="icon-xs"></i> Platform &amp; Automation</h4>
+                <ul>
+                  <li>Salesforce Flows &amp; declarative automation</li>
+                  <li>Custom objects, fields, and metadata architecture</li>
+                  <li>Salesforce Service Cloud &amp; Experience Cloud</li>
+                </ul>
+              </div>
+              <div class="resp-group">
+                <h4><i data-lucide="shield-check" class="icon-xs"></i> Delivery &amp; Quality</h4>
+                <ul>
+                  <li>Enterprise CRM &amp; business process implementation</li>
+                  <li>Salesforce deployments, unit testing &amp; validation</li>
+                  <li>Production issue investigation, debugging &amp; QA collaboration</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED PROJECTS SECTION ==================== -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index">03 // FEATURED WORK</span>
+            <h2 class="section-title">Selected <span class="gradient-text">enterprise modules.</span></h2>
+          </div>
+          <p class="section-desc">
+            Production Salesforce functionality built for dealership operations, service workflows, and master data management. Click any card to inspect contributions.
+          </p>
+        </div>
+
+        <div class="projects__grid">
+          <!-- Project 01 -->
+          <article class="project-card reveal-stagger" data-project="amc" tabindex="0" role="button" aria-label="Inspect Mahindra FDOne AMC Management project details">
+            <div class="project-card__visual visual-amc">
+              <div class="visual-grid-bg"></div>
+              <div class="schematic-card">
+                <div class="schematic-row">
+                  <span class="schematic-pill">Retail AMC</span>
+                  <span class="schematic-pill schematic-pill--accent">Institutional</span>
+                </div>
+                <div class="schematic-line"></div>
+                <div class="schematic-status">
+                  <i data-lucide="check-circle-2" class="icon-xs"></i>
+                  <span>Serial &amp; Duplicate Validation</span>
+                </div>
+              </div>
+              <span class="project-num">01</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Mahindra FDOne — AMC Management</h3>
+              <p class="project-card__desc">
+                Worked on Salesforce functionality for Annual Maintenance Contract (AMC) management, supporting dealership and head-office workflows.
+              </p>
+              <div class="project-card__tags">
+                <span>Salesforce</span>
+                <span>Apex</span>
+                <span>LWC</span>
+                <span>SOQL</span>
+                <span>Business Logic</span>
+              </div>
+              <div class="project-card__footer">
+                <span class="inspect-link">View Contributions <i data-lucide="arrow-up-right" class="icon-xs"></i></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="project-card reveal-stagger" data-project="dspl" tabindex="0" role="button" aria-label="Inspect Dealer Service Performance Letter project details">
+            <div class="project-card__visual visual-dspl">
+              <div class="visual-grid-bg"></div>
+              <div class="schematic-card">
+                <div class="schematic-bars">
+                  <span style="height: 45%"></span>
+                  <span style="height: 75%"></span>
+                  <span style="height: 60%"></span>
+                  <span style="height: 92%"></span>
+                </div>
+                <div class="schematic-status">
+                  <i data-lucide="file-text" class="icon-xs"></i>
+                  <span>Scheduled Apex &bull; KPI PDF</span>
+                </div>
+              </div>
+              <span class="project-num">02</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Dealer Service Performance Letter (DSPL / DPL)</h3>
+              <p class="project-card__desc">
+                Contributed to a Salesforce-based dealer performance management solution handling periodic performance letters and KPI-related information.
+              </p>
+              <div class="project-card__tags">
+                <span>Apex</span>
+                <span>Batch Apex</span>
+                <span>Scheduled Apex</span>
+                <span>LWC</span>
+                <span>Metadata</span>
+              </div>
+              <div class="project-card__footer">
+                <span class="inspect-link">View Contributions <i data-lucide="arrow-up-right" class="icon-xs"></i></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="project-card reveal-stagger" data-project="store" tabindex="0" role="button" aria-label="Inspect Store and Bin Master project details">
+            <div class="project-card__visual visual-store">
+              <div class="visual-grid-bg"></div>
+              <div class="schematic-card">
+                <div class="schematic-matrix">
+                  <span></span><span></span><span></span>
+                  <span></span><span class="active"></span><span></span>
+                </div>
+                <div class="schematic-status">
+                  <i data-lucide="package" class="icon-xs"></i>
+                  <span>Store &amp; Bin Hierarchy</span>
+                </div>
+              </div>
+              <span class="project-num">03</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Store &amp; Bin Master</h3>
+              <p class="project-card__desc">
+                Worked on Salesforce master data functionality for structuring and managing store and bin-related operational records.
+              </p>
+              <div class="project-card__tags">
+                <span>Salesforce</span>
+                <span>Apex</span>
+                <span>LWC</span>
+                <span>SOQL</span>
+              </div>
+              <div class="project-card__footer">
+                <span class="inspect-link">View Contributions <i data-lucide="arrow-up-right" class="icon-xs"></i></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 04 -->
+          <article class="project-card reveal-stagger" data-project="service" tabindex="0" role="button" aria-label="Inspect Dealer Service Operations project details">
+            <div class="project-card__visual visual-service">
+              <div class="visual-grid-bg"></div>
+              <div class="schematic-card">
+                <div class="schematic-row">
+                  <span class="schematic-pill">Warranty</span>
+                  <span class="schematic-pill">Orders</span>
+                </div>
+                <div class="schematic-status">
+                  <i data-lucide="shield" class="icon-xs"></i>
+                  <span>Role-Based Dealer Access</span>
+                </div>
+              </div>
+              <span class="project-num">04</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Dealer Service Operations</h3>
+              <p class="project-card__desc">
+                Contributed to Salesforce service operations and dealer-facing modules spanning warranty claims, masters, and role-based access control.
+              </p>
+              <div class="project-card__tags">
+                <span>Service Cloud</span>
+                <span>Apex</span>
+                <span>LWC</span>
+                <span>SOQL</span>
+                <span>Security</span>
+              </div>
+              <div class="project-card__footer">
+                <span class="inspect-link">View Contributions <i data-lucide="arrow-up-right" class="icon-xs"></i></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Details Modal -->
+    <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__backdrop" id="modal-backdrop"></div>
+      <div class="modal__panel">
+        <button class="modal__close" id="modal-close" aria-label="Close project details">
+          <i data-lucide="x"></i>
+        </button>
+        <div class="modal__header">
+          <span class="mono-tag" id="modal-index">PROJECT 01</span>
+          <h3 class="modal__title" id="modal-title">Project Title</h3>
+          <p class="modal__desc" id="modal-desc"></p>
+        </div>
+        <div class="modal__body">
+          <div class="modal__section">
+            <h4>Key Areas &amp; Contribution</h4>
+            <ul class="modal__list" id="modal-list"></ul>
+          </div>
+          <div class="modal__section">
+            <h4>Technology Stack</h4>
+            <div class="modal__tags" id="modal-tags"></div>
+          </div>
+          <p class="modal__disclaimer">
+            <i data-lucide="lock" class="icon-xs"></i>
+            Presented at an architectural level to respect client confidentiality and proprietary business data.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TECHNICAL SKILLS SECTION ==================== -->
+    <section class="skills section" id="skills">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index">04 // CAPABILITIES</span>
+            <h2 class="section-title">Technical <span class="gradient-text">stack &amp; craft.</span></h2>
+          </div>
+          <div class="skills-filter" role="tablist" aria-label="Filter skills by category">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" data-filter="salesforce-dev" role="tab" aria-selected="false">Salesforce Dev</button>
+            <button class="filter-btn" data-filter="platform" role="tab" aria-selected="false">Platform</button>
+            <button class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
+            <button class="filter-btn" data-filter="tools" role="tab" aria-selected="false">Tools</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- Category: Salesforce Development -->
+          <div class="skill-group reveal-stagger" data-category="salesforce-dev">
+            <div class="skill-group__header">
+              <i data-lucide="cpu" class="icon-sm text-blue"></i>
+              <h3>Salesforce Development</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Apex</span>
+              <span class="skill-chip">Lightning Web Components (LWC)</span>
+              <span class="skill-chip">Aura Components</span>
+              <span class="skill-chip">SOQL</span>
+              <span class="skill-chip">SOSL</span>
+              <span class="skill-chip">Apex Triggers</span>
+              <span class="skill-chip">Batch Apex</span>
+              <span class="skill-chip">Scheduled Apex</span>
+              <span class="skill-chip">Salesforce Flows</span>
+              <span class="skill-chip">Salesforce APIs</span>
+            </div>
+          </div>
+
+          <!-- Category: Salesforce Platform -->
+          <div class="skill-group reveal-stagger" data-category="platform">
+            <div class="skill-group__header">
+              <i data-lucide="cloud-cog" class="icon-sm text-violet"></i>
+              <h3>Salesforce Platform</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Service Cloud</span>
+              <span class="skill-chip">Experience Cloud</span>
+              <span class="skill-chip">Custom Objects</span>
+              <span class="skill-chip">Custom Metadata</span>
+              <span class="skill-chip">Security &amp; Sharing</span>
+              <span class="skill-chip">Salesforce Deployment</span>
+            </div>
+          </div>
+
+          <!-- Category: Frontend Development -->
+          <div class="skill-group reveal-stagger" data-category="frontend">
+            <div class="skill-group__header">
+              <i data-lucide="sparkles" class="icon-sm text-cyan"></i>
+              <h3>Frontend Development</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">HTML5</span>
+              <span class="skill-chip">CSS3</span>
+              <span class="skill-chip">JavaScript (ES6+)</span>
+              <span class="skill-chip">Responsive Design</span>
+              <span class="skill-chip">Modern UI/UX</span>
+            </div>
+          </div>
+
+          <!-- Category: Tools & Workflow -->
+          <div class="skill-group reveal-stagger" data-category="tools">
+            <div class="skill-group__header">
+              <i data-lucide="terminal" class="icon-sm text-blue"></i>
+              <h3>Tools &amp; Workflow</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Visual Studio Code</span>
+              <span class="skill-chip">Salesforce CLI</span>
+              <span class="skill-chip">Git</span>
+              <span class="skill-chip">GitHub</span>
+              <span class="skill-chip">Copado</span>
+              <span class="skill-chip">Postman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DEVELOPER APPROACH SECTION ==================== -->
+    <section class="approach section" id="approach">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-index">05 // METHODOLOGY</span>
+          <h2 class="section-title">How I <span class="gradient-text">build solutions.</span></h2>
+        </div>
+
+        <div class="approach__track">
+          <div class="approach__connector" aria-hidden="true"></div>
+
+          <article class="approach-step reveal-stagger">
+            <div class="approach-step__num">01</div>
+            <h3>Understand</h3>
+            <p>Understand business requirements, edge cases, and operational context to identify the actual problem.</p>
+          </article>
+
+          <article class="approach-step reveal-stagger">
+            <div class="approach-step__num">02</div>
+            <h3>Architect</h3>
+            <p>Design maintainable, governor-limit-safe, and scalable Salesforce data models and solutions.</p>
+          </article>
+
+          <article class="approach-step reveal-stagger">
+            <div class="approach-step__num">03</div>
+            <h3>Develop</h3>
+            <p>Build clean functionality using Apex, Lightning Web Components, Flows, and native platform capabilities.</p>
+          </article>
+
+          <article class="approach-step reveal-stagger">
+            <div class="approach-step__num">04</div>
+            <h3>Deliver</h3>
+            <p>Test thoroughly, validate with QA and stakeholders, deploy cleanly, and continuously refine.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION SECTION ==================== -->
+    <section class="education section" id="education">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-index">06 // EDUCATION</span>
+          <h2 class="section-title">Academic <span class="gradient-text">foundation.</span></h2>
+        </div>
+
+        <article class="edu-card reveal-up">
+          <div class="edu-card__icon">
+            <i data-lucide="graduation-cap"></i>
+          </div>
+          <div class="edu-card__content">
+            <span class="badge badge--mono">2023 – 2026</span>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p class="edu-card__college">Star Infotech College, Ajmer</p>
+            <p class="edu-card__univ">Maharshi Dayanand Saraswati University (MDSU)</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal-up">
+          <div class="contact-card__glow" aria-hidden="true"></div>
+
+          <span class="section-index">07 // LET'S CONNECT</span>
+          <h2 class="contact-card__title">Have an interesting challenge in mind?</h2>
+          <p class="contact-card__subtitle">Let's connect and build something meaningful.</p>
+
+          <div class="contact-card__actions">
+            <a href="mailto:tavish.hussain@example.com" id="contact-email-btn" class="btn btn--primary btn--lg magnetic" data-magnetic>
+              <i data-lucide="mail" class="icon-sm"></i>
+              <span>Send an Email</span>
+            </a>
+            <button type="button" id="copy-email-btn" class="btn btn--secondary btn--lg">
+              <i data-lucide="copy" class="icon-sm"></i>
+              <span id="copy-email-label">Copy Email</span>
+            </button>
+          </div>
+
+          <div class="contact-card__links">
+            <a href="#" id="link-linkedin" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <i data-lucide="linkedin" class="icon-sm"></i>
+              <span>LinkedIn</span>
+              <i data-lucide="arrow-up-right" class="icon-xs"></i>
+            </a>
+            <a href="#" id="link-github" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <i data-lucide="github" class="icon-sm"></i>
+              <span>GitHub</span>
+              <i data-lucide="arrow-up-right" class="icon-xs"></i>
+            </a>
+            <div class="social-pill social-pill--static">
+              <i data-lucide="map-pin" class="icon-sm"></i>
+              <span>Ajmer, Rajasthan, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <p class="footer__name">Tavish Hussain — Salesforce Developer</p>
+        <p class="footer__tagline">Designed with intention. Built with code.</p>
+      </div>
+
+      <div class="footer__right">
+        <div class="footer__socials">
+          <a href="#" id="footer-linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i data-lucide="linkedin" class="icon-sm"></i>
+          </a>
+          <a href="#" id="footer-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i data-lucide="github" class="icon-sm"></i>
+          </a>
+          <a href="mailto:tavish.hussain@example.com" id="footer-email" aria-label="Email">
+            <i data-lucide="mail" class="icon-sm"></i>
+          </a>
+        </div>
+        <p class="footer__copy">&copy; <span id="current-year"></span> Tavish Hussain. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i data-lucide="arrow-up" class="icon-sm"></i>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- CDN Libraries -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/interactions.js"></script>
+</body>
+</html>
