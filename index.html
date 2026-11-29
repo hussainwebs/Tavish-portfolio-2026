@@ -171,10 +171,10 @@
         </div>
 
         <!-- Abstract Interactive Salesforce Cloud Visual -->
-        <div class="hero__visual hero-animate" id="hero-visual" aria-hidden="true">
+        <div class="hero__visual hero-animate" id="hero-visual">
           <div class="cloud-stage" id="cloud-stage">
             <!-- Orbital SVG Rings & Connection Lines -->
-            <svg class="cloud-svg" viewBox="0 0 500 500" fill="none">
+            <svg class="cloud-svg" viewBox="0 0 500 500" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="orbitGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.6" />
@@ -202,6 +202,14 @@
               <!-- Abstract Cloud Geometry -->
               <path class="cloud-silhouette" d="M185 275C163 275 146 258 146 237C146 218 160 202 178 199C185 174 208 156 236 156C262 156 284 172 292 195C296 194 300 193 305 193C330 193 350 213 350 238C350 262 331 275 307 275H185Z" stroke="url(#orbitGrad1)" stroke-width="1.5" fill="rgba(16, 19, 28, 0.55)" />
             </svg>
+
+            <!-- Central Profile Portrait -->
+            <div class="hero-profile">
+              <div class="hero-profile__glow" aria-hidden="true"></div>
+              <div class="hero-profile__frame float-slow">
+                <img src="assets/images/profile.jpg" alt="Tavish Hussain — Salesforce Developer" class="hero-profile__img" />
+              </div>
+            </div>
 
             <!-- Floating Glass Panel 1: Apex Logic -->
             <div class="glass-node glass-node--apex float-slow">
