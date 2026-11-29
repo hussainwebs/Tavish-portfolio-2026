@@ -58,6 +58,8 @@ const PROJECT_DATA = {
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initAccentCustomizer();
+  initCommandPalette();
+  initSoqlConsole();
   initCustomCursor();
   initMagneticButtons();
   initHeroTilt();
@@ -469,4 +471,237 @@ function initAccentCustomizer() {
       togglePanel(false);
     }
   });
+}
+
+function initCommandPalette() {
+  const modal = document.getElementById('cmd-palette');
+  const backdrop = document.getElementById('cmd-backdrop');
+  const trigger = document.getElementById('cmd-trigger');
+  const input = document.getElementById('cmd-input');
+  const resultsEl = document.getElementById('cmd-results');
+
+  if (!modal || !input || !resultsEl) return;
+
+  const commands = [
+    { label: 'Go to Home', group: 'Navigate', action: () => scrollToSection('#home') },
+    { label: 'Go to My Portfolio', group: 'Navigate', action: () => scrollToSection('#my-portfolio') },
+    { label: 'Go to About', group: 'Navigate', action: () => scrollToSection('#about') },
+    { label: 'Go to Experience', group: 'Navigate', action: () => scrollToSection('#experience') },
+    { label: 'Go to Featured Projects', group: 'Navigate', action: () => scrollToSection('#projects') },
+    { label: 'Go to SOQL Console', group: 'Navigate', action: () => scrollToSection('#soql-console') },
+    { label: 'Go to Technical Skills', group: 'Navigate', action: () => scrollToSection('#skills') },
+    { label: 'Go to Contact', group: 'Navigate', action: () => scrollToSection('#contact') },
+    { label: 'Inspect: Mahindra FDOne — AMC Management', group: 'Project', action: () => openProjectCard('amc') },
+    { label: 'Inspect: Dealer Service Performance Letter (DSPL)', group: 'Project', action: () => openProjectCard('dspl') },
+    { label: 'Inspect: Store & Bin Master', group: 'Project', action: () => openProjectCard('store') },
+    { label: 'Inspect: Dealer Service Operations', group: 'Project', action: () => openProjectCard('service') },
+    { label: 'Toggle Light / Dark Mode', group: 'Theme', action: () => document.getElementById('theme-toggle')?.click() },
+    { label: 'Accent: Electric Blue', group: 'Color', action: () => selectAccent('blue') },
+    { label: 'Accent: Emerald Mint', group: 'Color', action: () => selectAccent('emerald') },
+    { label: 'Accent: Royal Violet', group: 'Color', action: () => selectAccent('violet') },
+    { label: 'Accent: Sunset Amber', group: 'Color', action: () => selectAccent('amber') },
+    { label: 'Accent: Crimson Rose', group: 'Color', action: () => selectAccent('rose') },
+    { label: 'Copy Email Address', group: 'Action', action: () => document.getElementById('copy-email-btn')?.click() },
+  ];
+
+  let selectedIndex = 0;
+  let filtered = [...commands];
+
+  const scrollToSection = (selector) => {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    if (window.lenisInstance) {
+      window.lenisInstance.scrollTo(el, { offset: -40 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const openProjectCard = (key) => {
+    const card = document.querySelector(`.project-card[data-project="${key}"]`);
+    if (card) card.click();
+  };
+
+  const selectAccent = (accent) => {
+    const swatch = document.querySelector(`.accent-swatch[data-accent="${accent}"]`);
+    if (swatch) swatch.click();
+  };
+
+  const render = () => {
+    if (!filtered.length) {
+      resultsEl.innerHTML = `<div class="cmd-item"><span>No matching commands</span></div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = filtered
+      .map(
+        (cmd, idx) => `
+      <button type="button" class="cmd-item ${idx === selectedIndex ? 'is-selected' : ''}" data-idx="${idx}" role="option" aria-selected="${idx === selectedIndex}">
+        <span class="cmd-item__left">${cmd.label}</span>
+        <span class="cmd-item__group">${cmd.group}</span>
+      </button>`
+      )
+      .join('');
+
+    resultsEl.querySelectorAll('.cmd-item[data-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        execute(idx);
+      });
+    });
+  };
+
+  const execute = (idx) => {
+    const cmd = filtered[idx];
+    if (!cmd) return;
+    close();
+    cmd.action();
+  };
+
+  const open = () => {
+    input.value = '';
+    filtered = [...commands];
+    selectedIndex = 0;
+    render();
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => input.focus(), 40);
+  };
+
+  const close = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  if (trigger) trigger.addEventListener('click', open);
+  if (backdrop) backdrop.addEventListener('click', close);
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    filtered = commands.filter(
+      (c) => c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q)
+    );
+    selectedIndex = 0;
+    render();
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedIndex = (selectedIndex + 1) % Math.max(filtered.length, 1);
+      render();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedIndex = (selectedIndex - 1 + filtered.length) % Math.max(filtered.length, 1);
+      render();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      execute(selectedIndex);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (modal.classList.contains('is-open')) {
+        close();
+      } else {
+        open();
+      }
+    } else if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      close();
+    }
+  });
+}
+
+function initSoqlConsole() {
+  const presets = document.querySelectorAll('.soql-preset');
+  const queryText = document.getElementById('soql-query-text');
+  const runBtn = document.getElementById('soql-run-btn');
+  const output = document.getElementById('soql-output');
+  const statusEl = document.getElementById('soql-status');
+
+  if (!presets.length || !queryText || !output) return;
+
+  const SOQL_DATA = {
+    developer: {
+      query: 'SELECT Name, Role__c, Company__c, Location__c FROM Developer__c WHERE Active__c = true',
+      columns: ['Name', 'Role__c', 'Company__c', 'Location__c'],
+      rows: [
+        ['Tavish Hussain', 'Salesforce Developer', 'CRM Landing Software Pvt. Ltd.', 'Ajmer, Rajasthan, India'],
+      ],
+    },
+    projects: {
+      query: 'SELECT Module__c, Focus__c, Stack__c FROM Enterprise_Work__c ORDER BY Priority__c',
+      columns: ['Module__c', 'Focus__c', 'Stack__c'],
+      rows: [
+        ['Mahindra FDOne — AMC', 'Retail & Institutional AMC, Serial Validation', 'Apex, LWC, SOQL'],
+        ['DSPL / DPL', 'Periodic KPI Letters, Scheduled PDF Gen', 'Batch Apex, Scheduled Apex, LWC'],
+        ['Store & Bin Master', 'Dealership Store & Bin Master Data', 'Salesforce, Apex, LWC, SOQL'],
+        ['Dealer Service Ops', 'Warranty Claims, Masters & Role Access', 'Service Cloud, Apex, Security'],
+      ],
+    },
+    skills: {
+      query: 'SELECT Category__c, Capabilities__c FROM Tech_Stack__c',
+      columns: ['Category__c', 'Capabilities__c'],
+      rows: [
+        ['Salesforce Dev', 'Apex, LWC, Aura, SOQL, SOSL, Triggers, Batch/Scheduled Apex, Flows, APIs'],
+        ['Platform', 'Service Cloud, Experience Cloud, Custom Objects, Custom Metadata, Security'],
+        ['Frontend & Tools', 'HTML5, CSS3, JavaScript (ES6+), VS Code, Salesforce CLI, Git, Copado, Postman'],
+      ],
+    },
+    approach: {
+      query: 'SELECT Stage__c, Principle__c FROM Methodology__c ORDER BY Step__c ASC',
+      columns: ['Stage__c', 'Principle__c'],
+      rows: [
+        ['01 — Understand', 'Identify the real business requirement and operational edge cases'],
+        ['02 — Architect', 'Design maintainable, governor-limit-safe Salesforce data models'],
+        ['03 — Develop', 'Build with clean Apex, LWC, Flows, and native platform features'],
+        ['04 — Deliver', 'Test thoroughly with QA, deploy cleanly, and iterate'],
+      ],
+    },
+  };
+
+  let activeKey = 'developer';
+
+  const renderResult = (key) => {
+    const data = SOQL_DATA[key];
+    if (!data) return;
+
+    const head = data.columns.map((col) => `<th>${col}</th>`).join('');
+    const body = data.rows
+      .map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`)
+      .join('');
+
+    output.innerHTML = `
+      <table class="soql-table">
+        <thead><tr>${head}</tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    `;
+
+    if (statusEl) {
+      const ms = Math.floor(Math.random() * 12) + 8;
+      statusEl.textContent = `${data.rows.length} row(s) • ${ms}ms`;
+    }
+  };
+
+  presets.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeKey = btn.dataset.query;
+      presets.forEach((b) => b.classList.toggle('active', b === btn));
+      if (SOQL_DATA[activeKey]) {
+        queryText.textContent = SOQL_DATA[activeKey].query;
+        renderResult(activeKey);
+      }
+    });
+  });
+
+  if (runBtn) {
+    runBtn.addEventListener('click', () => renderResult(activeKey));
+  }
+
+  renderResult(activeKey);
 }

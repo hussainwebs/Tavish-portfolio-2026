@@ -78,6 +78,10 @@
       </nav>
 
       <div class="navbar__actions">
+        <button class="cmd-trigger" id="cmd-trigger" type="button" aria-label="Open command palette (Ctrl+K)" title="Command Palette (Ctrl+K)">
+          <i data-lucide="search" class="icon-xs"></i>
+          <kbd>Ctrl+K</kbd>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Switch theme">
           <i data-lucide="moon" class="icon-sm theme-icon-moon"></i>
           <i data-lucide="sun" class="icon-sm theme-icon-sun"></i>
@@ -634,6 +638,48 @@
       </div>
     </div>
 
+    <!-- ==================== INTERACTIVE SOQL CONSOLE ==================== -->
+    <section class="soql-section section" id="soql-console">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index">CONSOLE // INTERACTIVE QUERY</span>
+            <h2 class="section-title">Inspect my <span class="gradient-text">Salesforce org.</span></h2>
+          </div>
+          <p class="section-desc">
+            Select a SOQL query below to inspect my profile, enterprise modules, or stack in real time.
+          </p>
+        </div>
+
+        <div class="soql-window reveal-up">
+          <div class="soql-window__bar">
+            <div class="soql-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="mono-label">Developer Console &bull; SOQL Query Editor</span>
+            <span class="soql-status" id="soql-status">Ready</span>
+          </div>
+
+          <div class="soql-presets" role="tablist" aria-label="Preset SOQL Queries">
+            <button type="button" class="soql-preset active" data-query="developer">Developer__c</button>
+            <button type="button" class="soql-preset" data-query="projects">Enterprise_Work__c</button>
+            <button type="button" class="soql-preset" data-query="skills">Tech_Stack__c</button>
+            <button type="button" class="soql-preset" data-query="approach">Methodology__c</button>
+          </div>
+
+          <div class="soql-editor">
+            <code class="soql-query-text" id="soql-query-text">SELECT Name, Role__c, Company__c, Location__c FROM Developer__c WHERE Active__c = true</code>
+            <button type="button" class="btn btn--primary btn--sm" id="soql-run-btn">
+              <i data-lucide="play" class="icon-xs"></i>
+              <span>Execute</span>
+            </button>
+          </div>
+
+          <div class="soql-output" id="soql-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TECHNICAL SKILLS SECTION ==================== -->
     <section class="skills section" id="skills">
       <div class="container">
@@ -849,6 +895,19 @@
       </div>
     </div>
   </footer>
+
+  <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+  <div class="modal cmd-modal" id="cmd-palette" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="modal__backdrop" id="cmd-backdrop"></div>
+    <div class="cmd-panel">
+      <div class="cmd-search">
+        <i data-lucide="terminal" class="icon-sm text-blue"></i>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command, section, project, or theme..." autocomplete="off" aria-label="Search commands" />
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmd-results" role="listbox"></div>
+    </div>
+  </div>
 
   <!-- Theme Color Customizer (Gear Icon + 5 Accent Colors) -->
   <div class="theme-customizer" id="theme-customizer">

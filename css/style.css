@@ -2366,3 +2366,243 @@ body,
 [data-theme="light"] .accent-swatch.active {
   box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.16);
 }
+
+/* ==========================================================================
+   COMMAND PALETTE (Ctrl+K) & INTERACTIVE SOQL CONSOLE
+   ========================================================================== */
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+}
+
+.cmd-trigger kbd {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.cmd-trigger:hover {
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .cmd-trigger {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.cmd-modal {
+  align-items: flex-start;
+  padding-top: min(14vh, 110px);
+}
+
+.cmd-panel {
+  position: relative;
+  z-index: 2;
+  width: min(580px, 100%);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transform: translateY(-10px) scale(0.98);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.cmd-modal.is-open .cmd-panel {
+  transform: translateY(0) scale(1);
+}
+
+.cmd-search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cmd-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+}
+
+.cmd-input::placeholder {
+  color: var(--text-muted);
+}
+
+.cmd-esc {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.cmd-results {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.cmd-item:hover,
+.cmd-item.is-selected {
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--text-primary);
+}
+
+.cmd-item__left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cmd-item__group {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Interactive SOQL Console */
+.soql-window {
+  border-radius: var(--radius-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--border-hover);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.soql-window__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+[data-theme="light"] .soql-window__bar {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.soql-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.soql-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-hover);
+}
+
+.soql-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-emerald);
+}
+
+.soql-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem 1.35rem 0;
+}
+
+.soql-preset {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.38rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.soql-preset.active,
+.soql-preset:hover {
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.soql-editor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 1.35rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border-subtle);
+}
+
+[data-theme="light"] .soql-editor {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.soql-query-text {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent-cyan);
+  word-break: break-word;
+}
+
+.soql-output {
+  padding: 0 1.35rem 1.35rem;
+  overflow-x: auto;
+}
+
+.soql-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.soql-table th {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  font-weight: 500;
+}
+
+.soql-table td {
+  padding: 0.7rem 0.85rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.soql-table tr:last-child td {
+  border-bottom: none;
+}
