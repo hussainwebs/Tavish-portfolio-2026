@@ -171,10 +171,10 @@
         </div>
 
         <!-- Abstract Interactive Salesforce Cloud Visual -->
-        <div class="hero__visual hero-animate" id="hero-visual">
+        <div class="hero__visual hero-animate" id="hero-visual" aria-hidden="true">
           <div class="cloud-stage" id="cloud-stage">
             <!-- Orbital SVG Rings & Connection Lines -->
-            <svg class="cloud-svg" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+            <svg class="cloud-svg" viewBox="0 0 500 500" fill="none">
               <defs>
                 <linearGradient id="orbitGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.6" />
@@ -202,14 +202,6 @@
               <!-- Abstract Cloud Geometry -->
               <path class="cloud-silhouette" d="M185 275C163 275 146 258 146 237C146 218 160 202 178 199C185 174 208 156 236 156C262 156 284 172 292 195C296 194 300 193 305 193C330 193 350 213 350 238C350 262 331 275 307 275H185Z" stroke="url(#orbitGrad1)" stroke-width="1.5" fill="rgba(16, 19, 28, 0.55)" />
             </svg>
-
-            <!-- Central Profile Portrait -->
-            <div class="hero-profile">
-              <div class="hero-profile__glow" aria-hidden="true"></div>
-              <div class="hero-profile__frame float-slow">
-                <img src="assets/images/profile.jpg" alt="Tavish Hussain — Salesforce Developer" class="hero-profile__img" />
-              </div>
-            </div>
 
             <!-- Floating Glass Panel 1: Apex Logic -->
             <div class="glass-node glass-node--apex float-slow">
@@ -260,11 +252,68 @@
       </div>
 
       <!-- Scroll Indicator -->
-      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+      <a href="#my-portfolio" class="scroll-indicator" aria-label="Scroll to My Portfolio section">
         <span class="scroll-indicator__text">SCROLL</span>
         <span class="scroll-indicator__line"></span>
       </a>
     </section>
+
+    <!-- ==================== MY PORTFOLIO SPOTLIGHT SECTION ==================== -->
+    <section class="portfolio-spotlight section" id="my-portfolio">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-index">PORTFOLIO // PROFILE</span>
+          <h2 class="section-title">My <span class="gradient-text">Portfolio.</span></h2>
+        </div>
+
+        <div class="spotlight-card reveal-up">
+          <div class="spotlight-card__media" id="profile-trigger" role="button" tabindex="0" aria-label="Open full profile image modal">
+            <div class="spotlight-card__glow" aria-hidden="true"></div>
+            <img src="assets/images/profile.jpg" alt="Tavish Hussain — Salesforce Developer" class="spotlight-card__img" loading="lazy" />
+            <span class="spotlight-card__zoom">
+              <i data-lucide="maximize-2" class="icon-xs"></i>
+              <span>Click to Expand</span>
+            </span>
+          </div>
+
+          <div class="spotlight-card__content">
+            <span class="badge badge--mono">Salesforce Developer</span>
+            <h3>Tavish Hussain</h3>
+            <p class="spotlight-card__role">CRM Landing Software Pvt. Ltd. &bull; Ajmer, Rajasthan, India</p>
+            <p class="spotlight-card__bio">
+              Focused on building scalable CRM solutions, enterprise applications, business automation, and modern user experiences using Apex, Lightning Web Components, and Salesforce Service &amp; Experience Cloud.
+            </p>
+            <div class="spotlight-card__actions">
+              <button type="button" class="btn btn--primary" id="open-profile-modal-btn">
+                <i data-lucide="image" class="icon-sm"></i>
+                <span>View Portrait</span>
+              </button>
+              <a href="#projects" class="btn btn--secondary">
+                <span>See Enterprise Work</span>
+                <i data-lucide="arrow-right" class="icon-sm"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Image Modal -->
+    <div class="modal" id="profile-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+      <div class="modal__backdrop" id="profile-modal-backdrop"></div>
+      <div class="modal__panel modal__panel--image">
+        <button class="modal__close" id="profile-modal-close" aria-label="Close portrait modal">
+          <i data-lucide="x"></i>
+        </button>
+        <div class="profile-modal__media">
+          <img src="assets/images/profile.jpg" alt="Tavish Hussain — Salesforce Developer" class="profile-modal__img" />
+        </div>
+        <div class="profile-modal__caption">
+          <h3 id="profile-modal-title">Tavish Hussain</h3>
+          <p>Salesforce Developer &bull; Ajmer, Rajasthan, India</p>
+        </div>
+      </div>
+    </div>
 
     <!-- ==================== ABOUT SECTION ==================== -->
     <section class="about section" id="about">

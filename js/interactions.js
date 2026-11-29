@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbarAndScrollSpy();
   initSmoothAnchorLinks();
   initMobileMenu();
+  initProfileModal();
   initProjectModal();
   initSkillsFilter();
   initCopyEmail();
@@ -368,4 +369,45 @@ function initThemeToggle() {
 
   if (toggleBtn) toggleBtn.addEventListener('click', handleToggle);
   if (mobileToggleBtn) mobileToggleBtn.addEventListener('click', handleToggle);
+}
+
+function initProfileModal() {
+  const modal = document.getElementById('profile-modal');
+  const trigger = document.getElementById('profile-trigger');
+  const btn = document.getElementById('open-profile-modal-btn');
+  const closeBtn = document.getElementById('profile-modal-close');
+  const backdrop = document.getElementById('profile-modal-backdrop');
+
+  if (!modal) return;
+
+  const open = () => {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const close = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  if (trigger) {
+    trigger.addEventListener('click', open);
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+  }
+  if (btn) btn.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (backdrop) backdrop.addEventListener('click', close);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      close();
+    }
+  });
 }

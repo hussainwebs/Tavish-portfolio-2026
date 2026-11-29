@@ -46,12 +46,6 @@ function runHeroEntrance(gsap) {
       opacity: 0,
       duration: 0.85,
     }, '-=0.65')
-    .from('.hero-profile', {
-      scale: 0.8,
-      opacity: 0,
-      duration: 0.85,
-      ease: 'back.out(1.4)',
-    }, '-=0.65')
     .from('.glass-node, .orbit-pill', {
       y: 18,
       opacity: 0,
