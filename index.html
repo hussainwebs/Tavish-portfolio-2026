@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -78,6 +78,10 @@
       </nav>
 
       <div class="navbar__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Switch theme">
+          <i data-lucide="moon" class="icon-sm theme-icon-moon"></i>
+          <i data-lucide="sun" class="icon-sm theme-icon-sun"></i>
+        </button>
         <a href="#contact" class="btn btn--sm btn--glass magnetic" data-magnetic>
           <span>Let's Connect</span>
           <i data-lucide="arrow-up-right" class="icon-sm"></i>
@@ -110,6 +114,10 @@
       </ul>
       <div class="mobile-menu__footer">
         <p class="mono-tag">AJMER, RAJASTHAN, INDIA</p>
+        <button class="btn btn--secondary mobile-theme-btn" id="mobile-theme-toggle" type="button">
+          <i data-lucide="sun-moon" class="icon-sm"></i>
+          <span>Switch Theme</span>
+        </button>
         <a href="#contact" class="btn btn--primary mobile-cta">Let's Connect</a>
       </div>
     </nav>

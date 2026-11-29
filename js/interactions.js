@@ -56,6 +56,7 @@ const PROJECT_DATA = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initCustomCursor();
   initMagneticButtons();
   initHeroTilt();
@@ -342,3 +343,29 @@ function initBackToTop() {
   });
 }
 
+
+function initThemeToggle() {
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById('theme-toggle');
+  const mobileToggleBtn = document.getElementById('mobile-theme-toggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  const applyTheme = (theme) => {
+    root.setAttribute('data-theme', theme);
+    if (themeMeta) {
+      themeMeta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#06070a');
+    }
+  };
+
+  const savedTheme = localStorage.getItem('portfolio-theme');
+  applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+  const handleToggle = () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    localStorage.setItem('portfolio-theme', next);
+  };
+
+  if (toggleBtn) toggleBtn.addEventListener('click', handleToggle);
+  if (mobileToggleBtn) mobileToggleBtn.addEventListener('click', handleToggle);
+}
